@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lê Hoàng Sơn — AI Engineer & Computer Vision Portfolio. Các dự án thực tế về Medical Imaging, OCR và Video Analytics." />
+  <title>Lê Hoàng Sơn | AI Engineer · Computer Vision</title>
+  
+  <!-- Font chữ chuẩn mực công nghệ: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090a0f;
+      --canvas: #0e1017;
+      --card-bg: rgba(255, 255, 255, 0.025);
+      --card-hover: rgba(255, 255, 255, 0.045);
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --border-focus: rgba(157, 252, 50, 0.4);
+      --line: rgba(255, 255, 255, 0.06);
+      
+      --text-main: #f3f5f8;
+      --text-secondary: #9da4b4;
+      --text-muted: #656c7d;
+      
+      --accent: #9dfc32;       /* Cyber Lime - Signature AI Accent */
+      --accent-glow: rgba(157, 252, 50, 0.15);
+      --accent-blue: #38bdf8;
+      --accent-purple: #a855f7;
+
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-feature-settings: "cv01", "ss03";
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Layout Tổng thể 2 cột chuẩn Linear / Vercel */
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      background: var(--canvas);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+
+    /* SIDEBAR CỐ ĐỊNH CHUYÊN NGHIỆP */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 36px 24px;
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      overflow-y: auto;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+    .profile-card {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      border: 2px solid rgba(157, 252, 50, 0.5);
+      box-shadow: 0 0 0 6px rgba(157, 252, 50, 0.08), 0 8px 24px rgba(0,0,0,0.5);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(157, 252, 50, 0.08);
+      border: 1px solid rgba(157, 252, 50, 0.25);
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 10px;
+    }
+
+    .dot-pulse {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    h1.author-name {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .author-role {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .meta-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      font-size: 13.5px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .meta-val {
+      color: #d1d5db;
+      line-height: 1.45;
+    }
+
+    .skills-block {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .sidebar-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      font-family: var(--font-mono);
+    }
+
+    .skill-bar-wrap {
+      margin-bottom: 14px;
+    }
+
+    .skill-bar-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+
+    .bar-bg {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent-blue));
+    }
+
+    /* NỘI DUNG CHÍNH (MAIN CANVAS) */
+    .main-canvas {
+      padding: 36px 44px;
+      min-width: 0;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 36px;
+    }
+
+    .sys-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    .sys-badge {
+      padding: 2px 7px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    /* HERO BANNER SANG TRỌNG */
+    .hero-banner {
+      position: relative;
+      border-radius: 18px;
+      padding: 52px 48px;
+      background: radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.08), transparent 45%),
+                  radial-gradient(circle at 15% 90%, rgba(157, 252, 50, 0.05), transparent 40%),
+                  linear-gradient(135deg, rgba(20, 24, 38, 0.7), rgba(12, 14, 22, 0.9));
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-banner h2 {
+      margin: 0 0 18px;
+      font-size: clamp(34px, 4.2vw, 54px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+      color: #fff;
+    }
+
+    .hero-banner h2 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #fff, #9da4b4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid var(--border-subtle);
+      padding: 8px 14px;
+      border-radius: 8px;
+      color: #cbd5e1;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 22px;
+      border-radius: 8px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--text-main);
+      color: #090a0f;
+    }
+
+    .btn-primary:hover {
+      background: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255,255,255,0.15);
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      background: var(--card-hover);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* GRID THỐNG KÊ (KPI METRICS) */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .metric-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 20px 18px;
+      transition: border-color 0.2s;
+    }
+
+    .metric-card:hover {
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .metric-num {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .metric-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* SECTION HEADINGS */
+    .section-wrap {
+      margin-bottom: 56px;
+    }
+
+    .sec-head {
+      margin-bottom: 22px;
+    }
+
+    .sec-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin: 0;
+    }
+
+    /* CARDS NĂNG LỰC CỐT LÕI */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .capability-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 24px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .capability-card:hover {
+      background: var(--card-hover);
+      border-color: rgba(157, 252, 50, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .card-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .capability-card h4 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .capability-card p {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-item {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      color: #cbd5e1;
+    }
+
+
+    /* Case Study Structured Blocks */
+    .case-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 20px 0 16px;
+    }
+    .case-col {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .case-col-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .case-col-title.prob { color: #f87171; }
+    .case-col-title.sol { color: var(--accent-blue); }
+    .case-col-title.imp { color: var(--accent); }
+    .case-col p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .stat-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+    @media (max-width: 860px) {
+      .case-breakdown { grid-template-columns: 1fr; }
+    }
+
+    /* DANH SÁCH DỰ ÁN (PROJECT CARDS BÀI TRÍ MỚI) */
+    .projects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 32px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .project-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .project-category {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .project-card h4 {
+      margin: 0 0 14px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #fff;
+    }
+
+    .project-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: 18px 0 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: #000;
+      object-fit: cover;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    }
+
+    .project-desc {
+      margin: 0 0 20px;
+      font-size: 14.5px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .project-highlight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(157, 252, 50, 0.07);
+      border: 1px solid rgba(157, 252, 50, 0.22);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 14px;
+    }
+
+    /* ABOUT ME BOX */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+    }
+
+    .about-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 26px;
+    }
+
+    .about-box p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-node {
+      padding-left: 14px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .timeline-node b {
+      display: block;
+      font-size: 13.5px;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .timeline-node span {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    /* FOOTER / CONTACT CALLOUT */
+    .contact-banner {
+      border-radius: 16px;
+      padding: 36px 40px;
+      background: linear-gradient(135deg, rgba(24, 30, 46, 0.9), rgba(16, 20, 30, 0.95));
+      border: 1px solid rgba(157, 252, 50, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .contact-banner h3 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .contact-banner p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: relative; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+      .main-canvas { padding: 24px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .metrics-row { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-banner { padding: 32px 20px; }
+      .metrics-row { grid-template-columns: 1fr; }
+      .project-card { padding: 20px; }
+      .contact-banner { flex-direction: column; align-items: flex-start; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout">
+    
+    <!-- SIDEBAR BÊN TRÁI -->
+    <aside class="sidebar">
+      <div class="profile-card">
+        <div class="avatar-wrapper">
+          <img src="assets/avatar.png" alt="Lê Hoàng Sơn" class="avatar-img" style="object-fit:cover; padding:0;">
+        </div>
+        <h1 class="author-name">Lê Hoàng Sơn</h1>
+        <p class="author-role">AI Engineer · Computer Vision</p>
+        <div class="status-badge">
+          <span class="dot-pulse"></span> Open to Work
+        </div>
+      </div>
+
+      <div class="meta-list">
+        <div class="meta-item">
+          <span class="meta-label">Địa điểm / Location</span>
+          <span class="meta-val">Bình Thạnh, TP. Hồ Chí Minh</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Học vấn / Education</span>
+          <span class="meta-val">Đại học Quốc tế Sài Gòn (SIU)<br>Chuyên ngành Trí tuệ Nhân tạo</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Email liên hệ</span>
+          <span class="meta-val" style="font-family: var(--font-mono); font-size:12.5px;">sonhoang122004@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="skills-block">
+        <div class="sidebar-section-title">Kỹ năng cốt lõi / Skills</div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span>Computer Vision & PyTorch</span><span style="font-family:var(--font-mono)">90%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span>Object Detection (YOLO)</span><span style="font-family:var(--font-mono)">88%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span>Video Analytics & Tracking</span><span style="font-family:var(--font-mono)">82%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:82%"></div></div>
+        </div>
+        <div class="skill-bar-wrap">
+          <div class="skill-bar-header"><span>Python, OpenCV, Gradio</span><span style="font-family:var(--font-mono)">85%</span></div>
+          <div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- NỘI DUNG CHÍNH BÊN PHẢI -->
+    <main class="main-canvas">
+      
+      <!-- Top Navigation -->
+      <header class="topbar">
+        <div class="sys-mark">
+          <span class="sys-badge">PORTFOLIO</span>
+          <span>AI / Computer Vision Systems</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#projects">Dự án / Projects</a>
+          <a href="#capabilities">Năng lực / Skills</a>
+          <a href="#about">Về tôi / About</a>
+          <a href="#contact">Liên hệ / Contact</a>
+        </nav>
+      </header>
+
+      <!-- Hero Header -->
+      <section class="hero-banner" id="home">
+        <div class="hero-tag">
+          <span class="dot-pulse"></span> JUNIOR AI ENGINEER PORTFOLIO
+        </div>
+        <h2>Biến dữ liệu thị giác thành <em>hệ thống AI thực tế</em>.</h2>
+        <div class="hero-code-badge">
+          <span style="color:var(--accent)">&gt;</span> Computer Vision · Multi-Object Tracking · Medical VQA
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Xem 3 Dự Án Thực Tế →</a>
+        </div>
+      </section>
+
+      <!-- Metrics Row -->
+      <div class="metrics-row" aria-label="Thành tựu chính">
+        <div class="metric-card">
+          <div class="metric-num">03</div>
+          <div class="metric-desc">Dự án AI hoàn thiện kèm Video Demo</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">01</div>
+          <div class="metric-desc">Đồ án tốt nghiệp VQA Y khoa (Explainable AI)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">CV</div>
+          <div class="metric-desc">Chuyên sâu Thị giác máy tính & Video Analytics</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">2026</div>
+          <div class="metric-desc">Tốt nghiệp Kỹ sư AI · Sẵn sàng làm việc ngay</div>
+        </div>
+      </div>
+
+      <!-- Projects Section -->
+      <section class="section-wrap" id="projects">
+        <div class="sec-head">
+          <h3 class="sec-title">Dự án trọng tâm / Featured Projects</h3>
+        </div>
+
+        <div class="projects-stack">
+          
+          <!-- PROJECT 1: MedXplain-VQA -->
+          <article class="project-card">
+            <div class="project-header-row">
+              <span class="project-category">FEATURED / MEDICAL VISUAL QA & EXPLAINABLE AI</span>
+            </div>
+            <h4>MedXplain-VQA — Hệ thống hỏi đáp và giải thích trực quan ảnh mô bệnh học</h4>
+            <video class="project-video" controls preload="metadata" poster="assets/medxplain-vqa-demo-poster.jpg" aria-label="Video demo MedXplain-VQA">
+              <source src="assets/medxplain-vqa-demo.mp4" type="video/mp4">
+              Trình duyệt không hỗ trợ phát video.
+            </video>
+                        <div class="case-breakdown">
+              <div class="case-col">
+                <div class="case-col-title prob">⚠️ BÀI TOÁN (PROBLEM)</div>
+                <p>Các mô hình AI trong y tế thường là "hộp đen", thiếu tính giải thích trực quan khiến bác sĩ khó tin cậy khi sàng lọc ảnh mô bệnh học phức tạp.</p>
+              </div>
+              <div class="case-col">
+                <div class="case-col-title sol">💡 GIẢI PHÁP (SOLUTION)</div>
+                <p>Tích hợp <strong>BLIP</strong> trả lời câu hỏi chuyên sâu kết hợp <strong>Grad-CAM</strong> (Vision Box) và <strong>Gemini API</strong> (LLM Box) để khoanh vùng tổn thương minh bạch.</p>
+              </div>
+              <div class="case-col">
+                <div class="case-col-title imp">🎯 KẾT QUẢ (METRICS)</div>
+                <p>Đạt <span class="stat-pill">55.1%</span> VQA Accuracy trên PathVQA; độ chính xác phát hiện vùng của Vision Box đạt <span class="stat-pill">85%</span>; Web UI song ngữ tương tác.</p>
+              </div>
+            </div>
+            <div class="tag-cloud">
+              <span class="tag-item">BLIP (VQA)</span>
+              <span class="tag-item">Grad-CAM (XAI)</span>
+              <span class="tag-item">Gemini API</span>
+              <span class="tag-item">PathVQA Dataset</span>
+              <span class="tag-item">Gradio UI</span>
+              <span class="tag-item">Python</span>
+            </div>
+            <div>
+              <div class="project-highlight-badge">
+                55.1% VQA Accuracy · 85% Vision Box Detection · 70% LLM Box Parsing
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: ALPR -->
+          <article class="project-card">
+            <div class="project-header-row">
+              <span class="project-category">EDGE COMPUTER VISION & DUAL OCR</span>
+            </div>
+            <h4>Hệ thống nhận diện biển số xe tự động (ALPR System)</h4>
+            <video class="project-video" controls preload="metadata" poster="assets/alpr-demo-poster.jpg" aria-label="Video demo ALPR">
+              <source src="assets/alpr-demo.mp4" type="video/mp4">
+              Trình duyệt không hỗ trợ phát video.
+            </video>
+                        <div class="case-breakdown">
+              <div class="case-col">
+                <div class="case-col-title prob">⚠️ BÀI TOÁN (PROBLEM)</div>
+                <p>Nhận diện biển số xe thực tế thường bị sai sót lớn do góc quay nghiêng, thiếu sáng, biển số bẩn và định dạng đa dạng (1 dòng dài hoặc 2 dòng vuông).</p>
+              </div>
+              <div class="case-col">
+                <div class="case-col-title sol">💡 GIẢI PHÁP (SOLUTION)</div>
+                <p>Huấn luyện <strong>Custom YOLOv8</strong> định vị biển số, lọc nét Otsu và thiết kế định tuyến <strong>Dual-Engine OCR</strong>: VietOCR cho biển dài kèm sửa lỗi Heuristics, EasyOCR cho biển vuông.</p>
+              </div>
+              <div class="case-col">
+                <div class="case-col-title imp">🎯 KẾT QUẢ (METRICS)</div>
+                <p>Tự động hóa 100% quy trình đọc biển; độ trễ xử lý <span class="stat-pill">&lt; 50ms</span>; sửa triệt để các nhầm lẫn ký tự tương đồng như <span class="stat-pill">O→0, I→1</span>.</p>
+              </div>
+            </div>
+            <div class="tag-cloud">
+              <span class="tag-item">YOLOv8 Custom</span>
+              <span class="tag-item">VietOCR (Transformer)</span>
+              <span class="tag-item">EasyOCR</span>
+              <span class="tag-item">OpenCV</span>
+              <span class="tag-item">Gradio</span>
+            </div>
+            <div>
+              <div class="project-highlight-badge">
+                Dual-Engine OCR · Hỗ trợ Biển vuông & Chữ nhật · Heuristics Post-processing
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: Traffic Analytics -->
+          <article class="project-card">
+            <div class="project-header-row">
+              <span class="project-category">REAL-TIME VIDEO ANALYTICS & OBJECT TRACKING</span>
+            </div>
+            <h4>Hệ thống giám sát & đếm phương tiện giao thông thời gian thực</h4>
+            <video class="project-video" controls preload="metadata" poster="assets/traffic-demo-poster.jpg" aria-label="Video demo Traffic Flow Analytics">
+              <source src="assets/traffic-demo.mp4" type="video/mp4">
+              Trình duyệt không hỗ trợ phát video.
+            </video>
+                        <div class="case-breakdown">
+              <div class="case-col">
+                <div class="case-col-title prob">⚠️ BÀI TOÁN (PROBLEM)</div>
+                <p>Camera giám sát ngã tư thường bị mất dấu phương tiện khi va chạm che khuất (occlusion) và đếm trùng lặp nhiều lần do rung lắc khung hình.</p>
+              </div>
+              <div class="case-col">
+                <div class="case-col-title sol">💡 GIẢI PHÁP (SOLUTION)</div>
+                <p>Kết hợp <strong>YOLOv8</strong> với thuật toán tracking <strong>ByteTrack</strong> bám vết quỹ đạo mượt mà; thiết lập vạch ảo đa hướng tính theo điểm tiếp xúc bánh xe mặt đường.</p>
+              </div>
+              <div class="case-col">
+                <div class="case-col-title imp">🎯 KẾT QUẢ (METRICS)</div>
+                <p>Đếm đồng thời <span class="stat-pill">4 loại xe</span>; tốc độ suy luận thời gian thực <span class="stat-pill">30-60 FPS</span>; loại bỏ hoàn toàn hiện tượng đếm trùng lặp.</p>
+              </div>
+            </div>
+            <div class="tag-cloud">
+              <span class="tag-item">YOLOv8</span>
+              <span class="tag-item">ByteTrack</span>
+              <span class="tag-item">Multi-Object Tracking</span>
+              <span class="tag-item">OpenCV</span>
+              <span class="tag-item">Gradio Dashboard</span>
+            </div>
+            <div>
+              <div class="project-highlight-badge">
+                Zero-redundancy Counting · Multi-Directional Logic · Trajectory Mapping
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Capabilities Section -->
+      <section class="section-wrap" id="capabilities">
+        <div class="sec-head">
+          <h3 class="sec-title">Năng lực chuyên môn / Core Capabilities</h3>
+        </div>
+        <div class="skills-grid">
+          <article class="capability-card">
+            <span class="card-idx">01 / COMPUTER VISION</span>
+            <h4>Computer Vision & DL</h4>
+            <p>Xây dựng các hệ thống nhận diện, phân loại ảnh và phân tích video thời gian thực bằng PyTorch, YOLOv8 và các mô hình thị giác hiện đại.</p>
+            <div class="tag-cloud">
+              <span class="tag-item">PyTorch</span>
+              <span class="tag-item">OpenCV</span>
+              <span class="tag-item">YOLOv8</span>
+              <span class="tag-item">ByteTrack</span>
+            </div>
+          </article>
+
+          <article class="capability-card">
+            <span class="card-idx">02 / MACHINE LEARNING</span>
+            <h4>Machine Learning & Pipeline</h4>
+            <p>Xử lý dữ liệu, phân tích đặc trưng, huấn luyện và đánh giá mô hình bằng các chỉ số khoa học (Precision, Recall, F1, IoU, Accuracy).</p>
+            <div class="tag-cloud">
+              <span class="tag-item">scikit-learn</span>
+              <span class="tag-item">Pandas</span>
+              <span class="tag-item">NumPy</span>
+              <span class="tag-item">Metrics Evaluation</span>
+            </div>
+          </article>
+
+          <article class="capability-card">
+            <span class="card-idx">03 / APPLICATION</span>
+            <h4>AI Deployment & Prototyping</h4>
+            <p>Đóng gói mô hình AI thành các ứng dụng tương tác người dùng, tích hợp API đa phương thức (Gemini API) và triển khai giao diện Gradio/FastAPI.</p>
+            <div class="tag-cloud">
+              <span class="tag-item">Gradio</span>
+              <span class="tag-item">FastAPI</span>
+              <span class="tag-item">Multimodal API</span>
+              <span class="tag-item">FFmpeg</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="section-wrap" id="about">
+        <div class="sec-head">
+          <h3 class="sec-title">Về tôi / About Me</h3>
+        </div>
+        <div class="about-grid">
+          <div class="about-box">
+            <p>
+              Tôi là <strong>Lê Hoàng Sơn</strong>, tốt nghiệp chuyên ngành Trí tuệ Nhân tạo tại <strong>Đại học Quốc tế Sài Gòn (SIU)</strong>. Mục tiêu sự nghiệp của tôi là trở thành một <strong>AI Engineer</strong> chuyên sâu về <strong>Computer Vision</strong>, tập trung vào việc hiện thực hóa các mô hình thị giác máy tính và phân tích video thành sản phẩm có thể ứng dụng trong đời sống. Tôi coi trọng tính minh bạch của mô hình (Explainable AI), hiệu năng thực tế và sự chỉn chu trong từng pipeline kỹ thuật.
+            </p>
+          </div>
+          <div class="about-box timeline-list">
+            <div class="timeline-node">
+              <b>Bệnh viện Quân y 7A (08/2024)</b>
+              <span>AI Thực tập: Nghiên cứu mô hình nhận diện bệnh lý về da qua ảnh y tế</span>
+            </div>
+            <div class="timeline-node">
+              <b>SportMedic Clinic</b>
+              <span>AI Thực tập: Xây dựng hệ thống camera nhận diện và phân tích khách hàng</span>
+            </div>
+            <div class="timeline-node">
+              <b>Đại học Quốc tế Sài Gòn (SIU)</b>
+              <span>Chuyên ngành Trí tuệ Nhân tạo (GPA: 2.9 · Giải Ba NCKH sinh viên 2024)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Banner -->
+      <section class="contact-banner" id="contact">
+        <div>
+          <h3>Sẵn sàng đồng hành cùng dự án AI tiếp theo</h3>
+          <p>Tôi đang tìm kiếm cơ hội Junior AI Engineer tại TP. Hồ Chí Minh hoặc hình thức Remote.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:sonhoang122004@gmail.com">Gửi email cho tôi →</a>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>
